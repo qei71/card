@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
-<title>預付卡管理系統 v5.3.9</title>
+<title>預付卡管理系統 v5.4.0</title>
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
 /* ── 美化版迷你日曆 ── */
@@ -218,6 +218,30 @@ textarea.form-control { resize:vertical; min-height:80px; }
 .modal-overlay.open { display:flex; }
 .modal { background:#fff; border-radius:24px 24px 0 0; padding:20px 16px 24px; width:100%; max-height:92vh; overflow-y:auto; animation:slideUp .25s ease-out; }
 .modal-handle { width:36px; height:4px; background:#ddd; border-radius:2px; margin:0 auto 16px; }
+/* V5.4.0：APP 編輯標題固定於 Modal 上方，捲動內容時仍可辨識目前門號。 */
+#appDetailModal .modal-header {
+  position: sticky;
+  top: -20px;
+  z-index: 40;
+  margin-top: -20px;
+  padding-top: 18px;
+  padding-bottom: 12px;
+  background: var(--card, #fff);
+  box-shadow: 0 5px 13px rgba(0,0,0,.08);
+}
+#appDetailModal .modal-title { display:flex; align-items:center; gap:7px; min-width:0; flex:1; line-height:1.35; }
+#appDetailModal .modal-title .app-detail-title-text { min-width:0; overflow-wrap:anywhere; }
+.reg-platform-picker { position:relative; }
+.reg-platform-picker-trigger { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; background:#fff; color:var(--text); border:1.5px solid var(--border); border-radius:10px; padding:9px 10px; min-height:42px; font-size:13px; }
+.reg-platform-picker-trigger-main { display:flex; align-items:center; gap:8px; min-width:0; }
+.reg-platform-picker-trigger-main img { width:23px; height:23px; object-fit:contain; border-radius:5px; flex-shrink:0; }
+.reg-platform-picker-trigger-main span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.reg-platform-picker-menu { position:absolute; left:0; right:0; top:calc(100% + 5px); z-index:120; max-height: min(48vh, 360px); overflow-y:auto; background:#fff; border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,.18); padding:5px; }
+.reg-platform-picker-menu[hidden] { display:none !important; }
+.reg-platform-picker-option { display:flex; align-items:center; gap:9px; width:100%; border:0; background:transparent; color:var(--text); text-align:left; padding:9px 10px; border-radius:8px; cursor:pointer; font-size:13px; }
+.reg-platform-picker-option:hover, .reg-platform-picker-option.active { background:#eef9f2; }
+.reg-platform-picker-option img { width:25px; height:25px; object-fit:contain; border-radius:5px; flex-shrink:0; }
+.reg-platform-picker-option span:last-child { min-width:0; overflow-wrap:anywhere; }
 .modal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border); }
 .modal-title { font-size:17px; font-weight:700; }
 .modal-close { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--bg); border:none; font-size:16px; cursor:pointer; color:var(--text2); }
@@ -417,7 +441,7 @@ body { background:var(--bg); color:var(--text); }
 
 
 
-/* V5.3.9：手機卡片快速編輯與排序、20 種主題、APP 平台圖片圖標。 */
+/* V5.4.0：擴充門號搜尋、APP 平台圖片選擇器及固定編輯標題。 */
 .bottom-nav .nav-item[aria-label="門號管理"] .ni { filter: drop-shadow(0 2px 2px rgba(70,55,45,.18)); }
 .bottom-nav .nav-item[aria-label="實體手機管理"] .ni { filter: drop-shadow(0 2px 2px rgba(35,90,150,.16)); }
 
@@ -555,7 +579,7 @@ body { background:var(--bg); color:var(--text); }
 }
 
 
-/* V5.3.9 手機流水編號標籤 */
+/* V5.4.0 手機流水編號標籤 */
 .phone-device-seq { display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 6px;margin-right:4px;border-radius:7px;background:var(--primary-soft);color:var(--primary);font-size:11px;font-weight:800;vertical-align:middle; }
 </style>
 </head>
@@ -566,7 +590,7 @@ body { background:var(--bg); color:var(--text); }
 <div id="loading">
   <div class="logo">📱</div>
   <p style="color:#fff;font-size:18px;font-weight:700;margin-bottom:4px">預付卡儲值管理</p>
-  <p style="color:rgba(255,255,255,.7);font-size:12px;margin-bottom:10px">v5.3.9</p>
+  <p style="color:rgba(255,255,255,.7);font-size:12px;margin-bottom:10px">v5.4.0</p>
   <p id="loadingMsg" style="color:rgba(255,255,255,.85);font-size:14px">載入中...</p>
   <div style="width:200px;height:4px;background:rgba(255,255,255,.25);border-radius:4px;margin-top:20px;overflow:hidden">
     <div id="loadingBar" style="height:100%;background:#fff;border-radius:4px;width:0%;transition:width .35s ease"></div>
@@ -578,7 +602,7 @@ body { background:var(--bg); color:var(--text); }
   <div class="auth-card">
     <div class="auth-logo">
       <span class="icon">📱</span>
-      <h1>預付卡管理系統</h1><div style="display:inline-block;background:#06C755;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-top:4px">v5.3.9</div>
+      <h1>預付卡管理系統</h1><div style="display:inline-block;background:#06C755;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-top:4px">v5.4.0</div>
       <p>管理您的所有預付卡門號</p>
     </div>
 
@@ -717,7 +741,7 @@ body { background:var(--bg); color:var(--text); }
     </div>
     <div class="sim-batch-search-row">
       <button class="btn btn-outline sim-batch-expire-btn" onclick="openBatchExpireModal()">📅 批量修改到期日</button>
-      <input type="search" id="simSearch" class="form-control sim-search-inline" placeholder="🔍 搜尋門號／編號..." oninput="filterSims()" aria-label="搜尋門號或編號">
+      <input type="search" id="simSearch" class="form-control sim-search-inline" placeholder="🔍 搜尋門號／編號／備註／辦理人..." oninput="filterSims()" aria-label="搜尋門號、編號、備註或辦理人">
     </div>
     <div id="duplicateAlert" style="display:none"></div>
     <div id="simCardsList"></div>
@@ -2021,7 +2045,7 @@ let STATE = {
 const LOGIN_PREF = JSON.parse(localStorage.getItem('login_pref') || '{"saveAccount":false,"savedAccount":"","savePassword":false,"savedPassword":"","autoLogin":false}');
 
 // ============================================================
-// V5.3.5 會員版面偏好：10 種主題 + 門號卡片字級，舊版本保存在本機；V5.3.9 同步保存至會員帳號，可跨裝置讀取。
+// V5.3.5 會員版面偏好：10 種主題 + 門號卡片字級，舊版本保存在本機；V5.4.0 同步保存至會員帳號，可跨裝置讀取。
 // ============================================================
 const UI_THEME_PRESETS = {
   line:      {name:'經典綠', desc:'清新 LINE 綠', primary:'#06C755', dark:'#05A847', bg:'#F0F2F5', card:'#FFFFFF', text:'#1A1A1A', text2:'#666666', border:'#E5E7EB', soft:'#EAF8F0'},
@@ -3409,11 +3433,19 @@ function filterSims() {
   let cards = [...STATE.simCards];
 
   // 篩選
-  if (search)  cards = cards.filter(c => {
-    const phone = (c['門號號碼']||c.phone_number||'').toLowerCase();
-    const sn    = (c['門號編號']||c.sim_number||'').toLowerCase();
-    const notes = (c['備註']||c.notes||'').toLowerCase();
-    return phone.includes(search) || sn.includes(search) || notes.includes(search);
+  if (search) cards = cards.filter(c => {
+    const custom = Array.isArray(c.custom_fields || c['門號自訂欄位'])
+      ? (c.custom_fields || c['門號自訂欄位']).map(f => [f?.name, f?.value].join(' ')).join(' ')
+      : '';
+    const searchable = [
+      c['門號號碼'], c.phone_number, c['門號編號'], c.sim_number,
+      c['電信業者'], c.carrier, c['門號類型'], c.sim_type,
+      c['辦理人'], c.applicant, c['辦理人證號'], c.applicant_id,
+      c['序號'], c.serial_number, c['備註'], c.notes,
+      c['餘額'], c.balance, c['卡片位置'], c.card_location,
+      c['初辦日'], c.start_date, c['到期日'], c.expire_date, custom
+    ].filter(v => v !== null && v !== undefined).join(' ').toLocaleLowerCase();
+    return searchable.includes(search);
   });
   if (carrier) cards = cards.filter(c => (c['電信業者']||c.carrier||'') === carrier);
   if (simType) cards = cards.filter(c => normalizeSimTypeClient(c['門號類型'] || c.sim_type) === simType);
@@ -4564,6 +4596,16 @@ async function openAppRegOverview() {
     if (Array.isArray(res.data?.platforms) && res.data.platforms.length) STATE.appPlatforms = res.data.platforms;
   }
 
+  // APP 平台圖標可能剛上傳或修改；註冊 Bundle 可沿用預載資料，但平台清單每次開啟時重新讀取，確保取得最新圖片 Data URL。
+  try {
+    const latestPlatforms = await api('getAppPlatforms', {});
+    if (latestPlatforms && latestPlatforms.success && Array.isArray(latestPlatforms.data)) {
+      STATE.appPlatforms = latestPlatforms.data;
+    }
+  } catch (platformRefreshError) {
+    console.warn('APP 平台圖標更新讀取失敗，沿用目前快取：', platformRefreshError);
+  }
+
   // 排除已刪除的平台（Bundle 回傳後再計算，避免平台清單還是空的）
   const validPlats = (STATE.appPlatforms || []).filter(p => !_deletedPlats.find(d => String(d['編號']||d.id) === String(p['編號']||p.id)));
 
@@ -4580,8 +4622,14 @@ async function openAppRegOverview() {
       const existingReg = regsForSim.find(r => String(r.platform_id || r['平台編號']) === String(pid));
       
       if (existingReg) {
-        // 有存過，直接放入
-        _allRegOverviewData.push({ sim, reg: existingReg });
+        // 有存過，保留註冊資料，但平台名稱及圖片圖標以最新平台清單為準。
+        const regWithLatestPlatform = Object.assign({}, existingReg, {
+          name: plat['名稱'] || plat.name || existingReg.name || '',
+          '名稱': plat['名稱'] || plat.name || existingReg['名稱'] || '',
+          icon: plat['圖標'] || plat.icon || existingReg.icon || '📱',
+          '圖標': plat['圖標'] || plat.icon || existingReg['圖標'] || '📱'
+        });
+        _allRegOverviewData.push({ sim, reg: regWithLatestPlatform });
       } else {
         // 🌟 如果沒存過，就塞一筆假的「未註冊」資料給它，這樣取消隱藏時才看得到所有門號！
         _allRegOverviewData.push({
@@ -4617,11 +4665,16 @@ async function openAppRegOverview() {
      return;
   }
 
-  // 建立平台、門號與排序篩選器。
-  let optHtml = '<option value="ALL">📋 顯示所有 APP</option>';
-  validPlats.forEach(p => {
-     optHtml += `<option value="${esc(p['編號']||p.id)}">${platformIconText(p['圖標']||p.icon||'📱')} ${esc(p['名稱']||p.name)}</option>`;
-  });
+  // 建立平台、門號與排序篩選器。原生 select 的 option 無法顯示 img，改用自訂下拉清單呈現真正平台圖片。
+  const platformOptions = [{id:'ALL', name:'📋 顯示所有 APP', icon:'📋'}, ...validPlats.map(p => ({
+    id:String(p['編號'] || p.id || ''),
+    name:String(p['名稱'] || p.name || '未命名 APP'),
+    icon:String(p['圖標'] || p.icon || '📱')
+  }))];
+  window._regOverviewPlatformOptions = platformOptions;
+  const platformOptionHtml = platformOptions.map((p, index) =>
+    `<button type="button" class="reg-platform-picker-option${index===0?' active':''}" data-platform-id="${esc(p.id)}" onclick="setRegOverviewPlatformFilter('${esc(p.id)}')">${platformIconHtml(p.icon,25)}<span>${esc(p.name)}</span></button>`
+  ).join('');
   let simOptHtml = '<option value="ALL">📱 所有門號</option>';
   STATE.simCards.forEach(sim => {
     const sid = String(sim['編號'] || sim.id || '');
@@ -4637,7 +4690,13 @@ async function openAppRegOverview() {
     <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <div style="flex:1; min-width:130px;">
         <label style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:4px;display:block">🔍 選擇 APP 平台</label>
-        <select id="regOverviewFilter" class="form-control" style="font-size:13px; padding:8px 10px;" onchange="renderRegOverviewList()">${optHtml}</select>
+        <div class="reg-platform-picker" id="regOverviewPlatformPicker">
+          <input type="hidden" id="regOverviewFilter" value="ALL">
+          <button type="button" id="regOverviewPlatformTrigger" class="reg-platform-picker-trigger" onclick="toggleRegOverviewPlatformPicker(event)" aria-haspopup="listbox" aria-expanded="false">
+            <span class="reg-platform-picker-trigger-main" id="regOverviewPlatformTriggerMain">${platformIconHtml('📋',23)}<span>顯示所有 APP</span></span><span aria-hidden="true">▾</span>
+          </button>
+          <div id="regOverviewPlatformMenu" class="reg-platform-picker-menu" role="listbox" hidden>${platformOptionHtml}</div>
+        </div>
       </div>
       <div style="flex:1; min-width:130px;">
         <label style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:4px;display:block">🔃 排序方式</label>
@@ -4670,6 +4729,7 @@ async function openAppRegOverview() {
     </div>
   `;
   el.appendChild(filterDiv);
+  updateRegOverviewPlatformPickerDisplay();
 
   const listContainer = document.createElement('div');
   listContainer.id = 'regOverviewListContainer';
@@ -4697,11 +4757,59 @@ async function openAppRegOverview() {
 }
 
 // 🌟 3. 根據篩選條件與排序，動態渲染表格
+// V5.4.0：支援 Emoji 與圖片圖標的 APP 平台下拉選擇器。
+function toggleRegOverviewPlatformPicker(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById('regOverviewPlatformMenu');
+  const trigger = document.getElementById('regOverviewPlatformTrigger');
+  if (!menu) return;
+  const open = menu.hidden;
+  menu.hidden = !open;
+  if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function updateRegOverviewPlatformPickerDisplay() {
+  const hidden = document.getElementById('regOverviewFilter');
+  const main = document.getElementById('regOverviewPlatformTriggerMain');
+  const menu = document.getElementById('regOverviewPlatformMenu');
+  const id = String(hidden?.value || 'ALL');
+  if (!main) return;
+  const list = window._regOverviewPlatformOptions || [];
+  const picked = list.find(p => String(p.id) === id) || list[0] || {name:'顯示所有 APP',icon:'📋'};
+  main.innerHTML = platformIconHtml(picked.icon || '📱',23) + `<span>${esc(picked.name)}</span>`;
+  if (menu) menu.querySelectorAll('.reg-platform-picker-option').forEach(btn => {
+    btn.classList.toggle('active', String(btn.dataset.platformId) === id);
+  });
+}
+
+function setRegOverviewPlatformFilter(platformId) {
+  const hidden = document.getElementById('regOverviewFilter');
+  if (hidden) hidden.value = String(platformId || 'ALL');
+  const menu = document.getElementById('regOverviewPlatformMenu');
+  const trigger = document.getElementById('regOverviewPlatformTrigger');
+  if (menu) menu.hidden = true;
+  if (trigger) trigger.setAttribute('aria-expanded','false');
+  updateRegOverviewPlatformPickerDisplay();
+  renderRegOverviewList();
+}
+
+if (!window._regOverviewPickerOutsideBound) {
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#regOverviewPlatformPicker')) return;
+    const menu = document.getElementById('regOverviewPlatformMenu');
+    const trigger = document.getElementById('regOverviewPlatformTrigger');
+    if (menu) menu.hidden = true;
+    if (trigger) trigger.setAttribute('aria-expanded','false');
+  });
+  window._regOverviewPickerOutsideBound = true;
+}
+
 function onRegOverviewSimFilterChange() {
   const simId = document.getElementById('regOverviewSimFilter')?.value || 'ALL';
   const platformSelect = document.getElementById('regOverviewFilter');
   // 選擇門號後預設回到「全部 APP」，避免沿用前一次平台篩選而漏看其他 APP。
   if (simId !== 'ALL' && platformSelect) platformSelect.value = 'ALL';
+  updateRegOverviewPlatformPickerDisplay();
   window._regOverviewSelectedPlatforms = new Set();
   renderRegOverviewList();
 }
@@ -5149,7 +5257,7 @@ async function openAppDetailFromMatrix(platformId, simId) {
   openAppDetail(String(platformId), String(simId));
 }
   
-// V5.3.9：登入後背景預載 APP 詳細列表所需 Bundle，使用者開啟時先呈現快取，再背景同步最新資料。
+// V5.4.0：登入後背景預載 APP 詳細列表所需 Bundle，使用者開啟時先呈現快取，再背景同步最新資料。
 async function prefetchAppRegistrationData() {
   const memberId = String(STATE.session?.id || '');
   if (!memberId) return null;
@@ -5654,8 +5762,9 @@ function openAppDetail(platformId, simId) {
     else if (sPhone) simDisplay = ` (${sPhone})`;
   }
 
-  // 🌟 將門號資訊加到標題後面
-  document.getElementById('appDetailTitle').textContent  = platformIconText(icon) + ' ' + name + simDisplay;
+  // V5.4.0：標題使用實際 APP 圖片圖標，並在固定標題列顯示門號編號與門號。
+  const titleEl = document.getElementById('appDetailTitle');
+  if (titleEl) titleEl.innerHTML = `${platformIconHtml(icon,22)}<span class="app-detail-title-text">${esc(name + simDisplay)}</span>`;
   
   document.getElementById('appDetailPlatId').value       = platformId;
   document.getElementById('appDetailSimId').value        = simId;
@@ -8846,7 +8955,7 @@ async function openNotifyTimePanel() {
 
 // ── 管理員：會員訂閱管理 ────────────────────────────────────
 async function openMembershipPanel() {
-  document.getElementById('broadcastModalTitle').textContent='💰 會員訂閱管理 v5.3.9';
+  document.getElementById('broadcastModalTitle').textContent='💰 會員訂閱管理 v5.4.0';
   document.getElementById('broadcastModalBody').innerHTML='<p style="text-align:center;color:var(--text2);padding:16px">載入中...</p>';
   openModal('broadcastModal');
   const [mr,pr] = await Promise.all([api('adminGetMemberships'),api('adminGetMembershipPlans')]);
